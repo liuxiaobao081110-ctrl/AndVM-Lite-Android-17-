@@ -1,0 +1,39 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Unzip Source Code
+      run: |
+        # 解压你上传的 zip 包到当前目录
+        unzip StackedRecents-src.zip
+        # 如果解压出来是一个文件夹，需要把里面的文件挪到根目录，这里做个智能处理
+        if [ -d "build_stacked_recents" ]; then mv build_stacked_recents/* .; mv build_stacked_recents/.* . 2>/dev/null || true; fi
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    - name: Build with Gradle
+      run: ./gradlew assembleRelease
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: StackedRecents-apk
+        path: app/build/outputs/apk/release/*.apk
