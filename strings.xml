@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">堆叠后台</string>
-
-    <array name="xposed_scope">
-        <item>com.android.launcher3</item>
-    </array>
-</resources>
